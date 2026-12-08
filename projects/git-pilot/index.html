@@ -53,7 +53,7 @@
     .frame-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--bg-3); }
     .caption { text-align: center; color: var(--text-3); font-size: 0.82rem; margin-top: 14px; }
 
-    /* What 0.8.0 added: one framed shot per feature. */
+    /* The release galleries: one framed shot per feature. */
     .gallery { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
     .gallery figure { margin: 0; }
     .gallery .frame img { display: block; width: 100%; }
@@ -219,27 +219,66 @@
       </div>
     </div>
 
-    <section id="new-in-0-8-0">
+    <section id="new-in-0-8-1">
       <div class="container">
         <div class="section-head">
-          <h2>New in 0.8.0</h2>
-          <p>Seeing what is in your repository, and letting other devices help without handing them the keys.</p>
+          <h2>New in 0.8.1</h2>
+          <p>A tree that actually looks like a tree, a quieter Files, and an answer to “who wrote this” that counts one person once.</p>
         </div>
         <div class="gallery">
           <figure>
             <div class="frame">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-              <img src="shots/files-and-history.jpg?v=0.8.1" width="800" height="500" loading="lazy" alt="GitPilot's Files view: a folder tree on the left with an icon per file format and status marks, and on the right the commits that changed src/lib/api.ts, one of them a rename, above the diff for the selected commit." />
+              <img src="shots/graph-tree.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="GitPilot&#39;s Graph view: the repository drawn as a tree with a thick tapering trunk up the middle, thinner limbs leaving it to either side, leaves at the branch tips, branch names beside them, and dashed curves where branches were merged back in." />
             </div>
-            <figcaption><b>Files, and one file's whole story.</b> Browse the repository as a folder tree with an icon per format, open anything in your editor, and see every commit that ever touched a file — renames followed, with the diff for the one you pick.</figcaption>
+            <figcaption><b>Grown, not drawn.</b> Each limb is one tapering shape running through its commits — thick where the work is, thinning to a twig — so the history reads as wood rather than wire. The busiest line of work keeps the middle, which is what stops the trunk wandering off at every branch, and the spacing and thickness grow with the size of the repository. Click any commit to read it. Still being worked on.</figcaption>
           </figure>
           <figure>
             <div class="frame">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-              <img src="shots/graph.jpg?v=0.8.1" width="800" height="500" loading="lazy" alt="GitPilot's Graph view: the repository drawn as a tree, with a thick trunk going up the middle, thinner branches leaving it at an angle, branch names beside their tips, and dashed curves where branches were merged back in." />
+              <img src="shots/files-and-timeline.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="GitPilot&#39;s Files view: a folder tree on the left with src/lib/tree.ts selected, and on the right that file&#39;s history as a timeline grouped under Today, Yesterday, Earlier this week and November, each row with lines added and removed and one marked as a rename." />
             </div>
-            <figcaption><b>The shape of your repository.</b> Drawn as a tree: the first commit is the root, the trunk carries the bulk of the history, and every branch leaves it at an angle, thins as it goes, and either ends in a tip with its name on it or curves back in at a merge. How thick a limb is, is how much work hangs off it.</figcaption>
+            <figcaption><b>A file, commit by commit.</b> One file&#39;s history as a timeline: a mark per commit down a spine, grouped under Today, Yesterday, Earlier this week and then by month, with how big each change was beside it, renames followed back through the file&#39;s old names. As the pane narrows it drops the hash, then the author, then the time — never the thing the commit says.</figcaption>
           </figure>
+          <figure>
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="shots/who-wrote-it-people.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="GitPilot&#39;s “Who wrote it” tab: 38% of this file — 121 lines of 318 — comes from a commit that credits an agent, with a bar and a list of two people and two agents and their share of the lines." />
+            </div>
+            <figcaption><b>One person is one person.</b> Somebody who has committed under two spellings of their name used to be counted as two people. Commits are now grouped by who the address belongs to, with Git&#39;s own <code>.mailmap</code> applied first, and the name shown is the one meant for people to read. Files that can&#39;t be blamed at all — never committed, binary, empty, a submodule — now say which of those they are instead of showing a Git error.</figcaption>
+          </figure>
+          <figure>
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="shots/remove-agent-credits.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="A GitPilot dialog titled “Remove agent credits” listing three commits, each with its “Co-Authored-By” and “Generated with” lines struck through, a tick box acknowledging that pushed commits will need a force push, and a Remove the credits button." />
+            </div>
+            <figcaption><b>Take the credit lines back out.</b> “Co-Authored-By” and “Generated with” lines for coding agents can be lifted out of your commit messages — your choice of the commits you haven&#39;t pushed or the whole branch. The changes, the authors and the dates stay exactly as they are, a backup of the branch is saved first, and anything already pushed is spelled out before you agree to it.</figcaption>
+          </figure>
+          <figure>
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="shots/sidebar-appearance.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="GitPilot&#39;s Appearance settings: a Sidebar list of the nine sections, each with up, down and hide buttons, above switches for group headings and the changed-file count." />
+            </div>
+            <figcaption><b>The sidebar, your order.</b> Move sections up and down, hide the ones you never open, and turn off the group headings and the changed-file count. Hiding a section doesn&#39;t take it away: its Ctrl+number shortcut and the Go to… palette still reach it.</figcaption>
+          </figure>
+          <figure>
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="shots/command-line-and-mcp.jpg?v=0.8.1" width="800" height="560" loading="lazy" alt="GitPilot&#39;s “Command line and MCP” settings, with a notice reading “Arriving in 0.8.5. Nothing here is installed yet”, the path the gitpilot launcher would take, a warning that the folder isn&#39;t on PATH, and a list of what the command would do." />
+            </div>
+            <figcaption><b>Groundwork for the terminal and your coding agent.</b> 0.8.5 will install a small <code>gitpilot</code> command and offer GitPilot to Claude Code and OpenCode as an MCP server. This release only looks: where the launcher would go, whether that folder is on your PATH, and where each tool keeps its servers — so every step is on the screen before anything is written.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="new-in-0-8-0">
+      <div class="container">
+        <div class="section-head">
+          <h2>Also in 0.8.0</h2>
+          <p>Letting other devices help without handing them the keys.</p>
+        </div>
+        <div class="gallery">
           <figure>
             <div class="frame">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -260,13 +299,6 @@
               <img src="shots/remote-computers.jpg?v=0.8.1" width="800" height="512" loading="lazy" alt="GitPilot's Remote computers view: a picker reading Workshop PC, a list of its repositories, and the changed files and recent commits of the one that is open." />
             </div>
             <figcaption><b>One computer, driving another.</b> The same pairing works between two copies of GitPilot: see the other machine's repositories, its changes and its recent commits, and stage, commit, fetch, pull and push there.</figcaption>
-          </figure>
-          <figure>
-            <div class="frame">
-              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-              <img src="shots/who-wrote-it.jpg?v=0.8.1" width="800" height="500" loading="lazy" alt="GitPilot's “Who wrote it” tab: a bar and a list showing 31% of a file came from a commit crediting an agent, broken down between two people and two agents." />
-            </div>
-            <figcaption><b>Who wrote this, a person or an agent.</b> For any file, how much of it comes from a commit that credits an agent, broken down by who. Read from the commits, not the code — and it says plainly when nothing in the history credits one.</figcaption>
           </figure>
           <figure>
             <div class="frame">
