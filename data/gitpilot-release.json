@@ -1,39 +1,39 @@
 {
- "tag_name": "v0.8.2",
- "name": "GitPilot v0.8.2",
- "published_at": "2026-12-08T16:09:11Z",
- "html_url": "https://github.com/vinayakkam/gitpilot/releases/tag/v0.8.2",
- "body_html": "<p><strong>Graph is gone, and this release says why.</strong> The setup page now covers the tools you actually<br>\nuse, and GitPilot can tell you about pre-releases if you want to be early.</p>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Windows</strong></td>\n<td><code>GitPilot_0.8.2_x64-setup.exe</code> · <code>GitPilot_0.8.2_x64_en-US.msi</code></td>\n</tr>\n<tr>\n<td><strong>Debian / Ubuntu</strong></td>\n<td><code>GitPilot_0.8.2_amd64.deb</code></td>\n</tr>\n<tr>\n<td><strong>Any Linux</strong></td>\n<td><code>GitPilot_0.8.2_amd64.AppImage</code></td>\n</tr>\n<tr>\n<td><strong>Arch / CachyOS</strong></td>\n<td><code>gitpilot-bin-0.8.2-1-x86_64.pkg.tar.zst</code></td>\n</tr>\n</tbody>\n</table>\n<p>Git must already be installed. Updating from 0.8.x keeps your repositories, settings and keys.</p>\n<hr>\n<h3>Graph has been removed</h3>\n<p>It was drawn three times. 0.8.0 gave it lanes, 0.8.1 made it a tree, and this release rebuilt<br>\nthat tree twice more — limbs that reach for the light inside their own wedge, branches packed<br>\noutward from the trunk so an angle two hundred commits up stops being half a page, recent work<br>\ngiven more room than old, procedural twigs and leaves for the crown. Then it was opened on a<br>\nreal repository, and the honest answer was that <strong>a repository is not shaped like a tree</strong>: two<br>\nhundred commits on one line with twenty branches off it is a pole with spurs, whatever you<br>\npaint on it. Turned back into lanes, it was History with the rows on their side.</p>\n<p>So the view is gone, with its layout, its tests, its sidebar entry and its colours. <strong>History<br>\nstill draws its lanes</strong> down the side of the list — that was always the part worth having.</p>\n<p>Removing a feature is a feature. It was taking up the ninth slot in the sidebar and three<br>\nrebuilds of attention, and it was never going to answer a question the list didn't answer<br>\nbetter.</p>\n<hr>\n<h3>Pre-releases, if you ask for them</h3>\n<p>Settings → Updates has a new switch. Off — which is how it starts — GitPilot sees exactly what<br>\nit always saw: the newest full release. On, a beta counts as something worth telling you about.</p>\n<p>It is offered in the sidebar like any other version and turned down the same way, and it is<br>\nhanded to you as the file for the way this copy was installed. <strong>A pre-release is never<br>\ninstalled in place</strong>, because being early is a decision you make each time rather than once.</p>\n<p><strong>Earlier versions is now Other versions</strong>, and it goes both ways: every published version,<br>\nnewer ones marked and labelled Upgrade rather than Go back to this. And versions are finally<br>\ncompared properly — 0.8.12 is newer than 0.8.9, and <code>0.9.0-beta.1</code> comes <em>before</em> <code>0.9.0</code><br>\nrather than after it.</p>\n<hr>\n<h3>Command line and MCP: the right framework this time</h3>\n<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://raw.githubusercontent.com/vinayakkam/gitpilot/28ec839268b4b2f9dfee8f1f8bf1ddb954537a02/docs/media/0.8.2/command-line-and-mcp.jpg\"><img src=\"https://raw.githubusercontent.com/vinayakkam/gitpilot/28ec839268b4b2f9dfee8f1f8bf1ddb954537a02/docs/media/0.8.2/command-line-and-mcp.jpg\" alt=\"GitPilot's Command line and MCP settings: Claude Code found and its MCP servers listed, OpenCode not installed, and the commands GitPilot would run for each\" width=\"840\" style=\"max-width: 100%;\"></a></p>\n<p>The page was built around installing GitPilot's own <code>gitpilot</code> command. That wasn't the point.<br>\nWhat it is for is <strong>setting up the tools you use</strong> — so it now reports:</p>\n<ul>\n<li>whether <strong>Claude Code</strong> and <strong>OpenCode</strong> are on this machine, where, and at what version;</li>\n<li>what GitPilot would run to install either of them (<code>npm install -g …</code>, with a fixed argument<br>\nvector — never a script downloaded and piped into a shell);</li>\n<li>the <strong>MCP servers each tool already has</strong>, read from its own configuration, with GitPilot's<br>\nown entry marked when it is there;</li>\n<li>for a server you describe — a name and the command that starts it — <strong>the exact command</strong><br>\nGitPilot would run, through that tool's own <code>mcp add</code> rather than by rewriting anybody's<br>\nconfiguration file;</li>\n<li>and the six read-only things <strong>GitPilot itself</strong> would offer an agent as an MCP server: what<br>\nchanged, what a commit did, a file's history, who its lines credit.</li>\n</ul>\n<p>Still a framework: nothing on that page installs or writes anything in 0.8.2, and a test holds<br>\nit to that. The writing half is 0.8.5, and every step it will take is already on the screen.</p>\n<hr>\n<h3>Also</h3>\n<ul>\n<li>A pre-release offer can be dismissed like any other update.</li>\n<li>344 Rust unit tests, 72 Rust integration tests and 245 frontend tests pass, with clippy clean.</li>\n</ul>",
+ "tag_name": "v0.8.3",
+ "name": "GitPilot v0.8.3",
+ "published_at": "2026-12-08T17:36:42Z",
+ "html_url": "https://github.com/vinayakkam/gitpilot/releases/tag/v0.8.3",
+ "body_html": "<p><strong>Everything needed to set your coding tools up, merged and switched off.</strong> GitPilot can install<br>\nClaude Code and OpenCode, install Node.js first on Windows, and tell either tool about an MCP<br>\nserver — and in this release it does none of it. One constant turns it on, and that is 0.8.5.</p>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Windows</strong></td>\n<td><code>GitPilot_0.8.3_x64-setup.exe</code> · <code>GitPilot_0.8.3_x64_en-US.msi</code></td>\n</tr>\n<tr>\n<td><strong>Debian / Ubuntu</strong></td>\n<td><code>GitPilot_0.8.3_amd64.deb</code></td>\n</tr>\n<tr>\n<td><strong>Any Linux</strong></td>\n<td><code>GitPilot_0.8.3_amd64.AppImage</code></td>\n</tr>\n<tr>\n<td><strong>Arch / CachyOS</strong></td>\n<td><code>gitpilot-bin-0.8.3-1-x86_64.pkg.tar.zst</code></td>\n</tr>\n</tbody>\n</table>\n<p>Git must already be installed. Updating from 0.8.x keeps your repositories, settings and keys.</p>\n<hr>\n<h3>Why ship a feature that doesn't run</h3>\n<p>Because the alternative is worse. The code could have sat on a branch until 0.8.5, going stale<br>\nwhile everything around it moved, reviewed by nobody and tested by nobody. Instead it is in the<br>\nbuild you are running: compiled, unit-tested, read by anyone who looks — and gated by a single<br>\n<code>INSTALLING</code> constant that every function which would touch your machine checks first. Two tests<br>\nhold it there, one in Rust and one in the interface. Turning it on is one line and a release.</p>\n<p><strong>What you get now</strong>, in Settings → Command line and MCP: whether Claude Code and OpenCode are on<br>\nthis machine and at what version, where each keeps its MCP servers and which ones are registered<br>\n(GitPilot's own marked when it is there), and the exact command each step <strong>would</strong> run — for the<br>\ntools, and for a server you describe yourself. Nothing on that page writes anything.</p>\n<p><strong>What 0.8.5 turns on</strong>: installing either tool with npm for your user only, Node.js first on<br>\nWindows through winget, MCP servers added and removed through each tool's own <code>mcp add</code> and<br>\n<code>mcp remove</code> rather than by GitPilot editing a file that belongs to somebody else's program, and<br>\nGitPilot registering itself as the read-only server <code>gitpilot</code>. Every step will show the command<br>\nbefore it runs it and the command with its output after, failures included, so a half-finished<br>\ninstall says which half.</p>\n<hr>\n<h3>Fixes</h3>\n<ul>\n<li><strong>Initials are read by letter, not by byte.</strong> A name beginning with an emoji or another<br>\ncharacter outside the basic range showed half of one — a replacement square — in the round mark<br>\non each row of a file's timeline.</li>\n<li><strong>The page asks the build which operating system it is on</strong> rather than reading the webview's<br>\nuser agent, when it says how Node.js would be installed.</li>\n</ul>\n<h3>Underneath</h3>\n<p>Seven more tests against real temporary repositories, all of which passed the first time they<br>\nwere run — they are there to keep these answers right, not because they were wrong:</p>\n<ul>\n<li>one person who has committed under two spellings of their name, and under GitHub's noreply<br>\naddress with and without its number, counted once;</li>\n<li>files and folders whose names have spaces in them, or are written in another script;</li>\n<li>a file renamed twice and followed all the way back, with the name it had at each commit;</li>\n<li>a file deleted and written again;</li>\n<li>a commit whose whole message is a credit line: found and flagged, never emptied.</li>\n</ul>\n<p>351 Rust unit tests, 79 Rust integration tests and 252 frontend tests pass, with clippy clean.</p>",
  "assets": [
   {
-   "name": "gitpilot-bin-0.8.2-1-x86_64.pkg.tar.zst",
-   "size": 6533513,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/gitpilot-bin-0.8.2-1-x86_64.pkg.tar.zst"
+   "name": "gitpilot-bin-0.8.3-1-x86_64.pkg.tar.zst",
+   "size": 6546059,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/gitpilot-bin-0.8.3-1-x86_64.pkg.tar.zst"
   },
   {
-   "name": "GitPilot_0.8.2_amd64.AppImage",
-   "size": 85330424,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/GitPilot_0.8.2_amd64.AppImage"
+   "name": "GitPilot_0.8.3_amd64.AppImage",
+   "size": 85338616,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/GitPilot_0.8.3_amd64.AppImage"
   },
   {
-   "name": "GitPilot_0.8.2_amd64.deb",
-   "size": 6916468,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/GitPilot_0.8.2_amd64.deb"
+   "name": "GitPilot_0.8.3_amd64.deb",
+   "size": 6932134,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/GitPilot_0.8.3_amd64.deb"
   },
   {
-   "name": "GitPilot_0.8.2_x64-setup.exe",
-   "size": 4556082,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/GitPilot_0.8.2_x64-setup.exe"
+   "name": "GitPilot_0.8.3_x64-setup.exe",
+   "size": 4568625,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/GitPilot_0.8.3_x64-setup.exe"
   },
   {
-   "name": "GitPilot_0.8.2_x64_en-US.msi",
-   "size": 6365184,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/GitPilot_0.8.2_x64_en-US.msi"
+   "name": "GitPilot_0.8.3_x64_en-US.msi",
+   "size": 6381568,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/GitPilot_0.8.3_x64_en-US.msi"
   },
   {
    "name": "latest.json",
-   "size": 6811,
-   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.2/latest.json"
+   "size": 5913,
+   "browser_download_url": "https://github.com/vinayakkam/gitpilot/releases/download/v0.8.3/latest.json"
   }
  ]
 }
