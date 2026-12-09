@@ -570,11 +570,12 @@
       }
 
       // The latest release, from the GitHub API. Visitors get 60 API calls an hour and some
-      // blockers stop them, so a good answer is kept for an hour, and when GitHub can't be
-      // reached the page uses that copy or the one in /data/gitpilot-release.json
+      // blockers stop them, so a good answer is kept with its ETag and every visit asks GitHub
+      // "changed since?": an unchanged answer (304) does not count against that limit, and a
+      // new release shows up at once. When GitHub can't be reached the page uses the kept copy
+      // or the one in /data/gitpilot-release.json
       // (refresh it with tools/update_gitpilot_release.py after each release).
       var CACHE_KEY = "gitpilot-release";
-      var CACHE_MS = 3600000;
       function slim(rel) {
         return {
           tag_name: rel.tag_name, name: rel.name, published_at: rel.published_at, html_url: rel.html_url, body_html: rel.body_html,
@@ -586,13 +587,18 @@
       }
       function latestRelease() {
         var c = cached();
-        if (c && Date.now() - c.at < CACHE_MS) return Promise.resolve(c.rel);
-        return fetch("https://api.github.com/repos/vinayakkam/gitpilot/releases/latest", { headers: { Accept: "application/vnd.github.html+json" } })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-          .then(function (rel) {
-            var s = slim(rel);
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), rel: s })); } catch (e) {}
-            return s;
+        var headers = { Accept: "application/vnd.github.html+json" };
+        if (c && c.etag) headers["If-None-Match"] = c.etag;
+        return fetch("https://api.github.com/repos/vinayakkam/gitpilot/releases/latest", { headers: headers, cache: "no-cache" })
+          .then(function (r) {
+            if (r.status === 304 && c) return c.rel;
+            if (!r.ok) return Promise.reject(r.status);
+            var etag = r.headers.get("ETag");
+            return r.json().then(function (rel) {
+              var s = slim(rel);
+              try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), etag: etag, rel: s })); } catch (e) {}
+              return s;
+            });
           })
           .catch(function () {
             return fetch("/data/gitpilot-release.json")
