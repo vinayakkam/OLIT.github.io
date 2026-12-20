@@ -50,6 +50,16 @@
     "external": true
   },
   {
+    "slug": "privmeet",
+    "name": "PrivMeet",
+    "icon": "privmeet",
+    "status": "Live",
+    "tagline": "Self-hosted AI meeting notes: transcript with speaker labels, summary, action items and Q&A, all on your own machine.",
+    "tags": ["AI", "Self-hosted"],
+    "link": "https://privmeet.olittechnologies.co.in",
+    "external": true
+  },
+  {
     "slug": "olit-ai",
     "name": "OLIT AI",
     "icon": "spark",
