@@ -10,6 +10,7 @@ Source for [olittechnologies.co.in](https://olittechnologies.co.in), the portfol
 | `/projects/droplink/` | DropLink, peer-to-peer file transfer for Windows and Linux |
 | `/projects/olit-ai/` | OLIT AI chat console (needs its Flask backend) |
 | `https://latchverify.olittechnologies.co.in` | LatchVerify, linked from the top bar (its own site) |
+| `https://privmeet.olittechnologies.co.in` | PrivMeet, linked from the top bar (its own site) |
 
 ## Run locally
 
