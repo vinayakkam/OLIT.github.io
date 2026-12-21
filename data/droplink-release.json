@@ -1,49 +1,49 @@
 {
- "tag_name": "v0.2.0",
- "name": "DropLink 0.2.0",
- "published_at": "2026-11-28T16:34:32Z",
- "html_url": "https://github.com/vinayakkam/DropLink/releases/tag/v0.2.0",
- "body_html": "<h1>DropLink 0.2.0: Daylight ☀️</h1>\n<p>DropLink 0.2.0 brings a light theme, an Auto appearance that follows your system, keyboard shortcuts, and flight-log filters.</p>\n<p>\n  <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://raw.githubusercontent.com/vinayakkam/DropLink/7e9bb3b/docs/screenshots/app-radar-light.png\"><img src=\"https://raw.githubusercontent.com/vinayakkam/DropLink/7e9bb3b/docs/screenshots/app-radar-light.png\" width=\"49%\" alt=\"Radar in the Daylight theme\" style=\"max-width: 100%;\"></a>\n  <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://raw.githubusercontent.com/vinayakkam/DropLink/7e9bb3b/docs/screenshots/app-radar.png\"><img src=\"https://raw.githubusercontent.com/vinayakkam/DropLink/7e9bb3b/docs/screenshots/app-radar.png\" width=\"49%\" alt=\"Radar in the Cyan Nebula theme\" style=\"max-width: 100%;\"></a>\n</p>\n<h2>What's new</h2>\n<ul>\n<li><strong>Daylight, a light theme.</strong> Bright hull plating with dark signal colors. Every panel and pixel scene recolors, and the CRT scanlines, glow and vignette soften so text stays easy to read.</li>\n<li><strong>Auto appearance.</strong> A new choice in CONFIG: DropLink uses Daylight when your system is in light mode and Cyan Nebula when it is dark, and switches live when your system does.</li>\n<li><strong>Keyboard shortcuts.</strong> <code>1</code>–<code>4</code> switch sections, <code>F</code> / <code>D</code> / <code>V</code> load files, a folder or the clipboard, <code>Enter</code> launches, <code>C</code> clears the loaded cargo, and <code>?</code> shows them all. They stay out of the way while you type, in dialogs, or when a modifier key is held.</li>\n<li><strong>Flight-log filters.</strong> The LOG page shows ALL, SENT, RECEIVED or FAILED transfers.</li>\n<li><strong>Redrawn Windows installer.</strong> A new welcome page and a new pixel scene behind the wizard.</li>\n</ul>\n<h2>Fixes</h2>\n<ul>\n<li>After the transfer engine restarted (for example after an update), pages such as the flight log showed \"missing or wrong token\" until you reloaded the window. DropLink now reconnects on its own.</li>\n</ul>\n<h2>Install</h2>\n<p><strong>Windows 10/11 (x64).</strong> Download <code>droplink-0.2.0-windows-x64-setup.exe</code> below and run it. No administrator rights needed. If you already run 0.1.0 with update checks on, DropLink offers this version at start.</p>\n<p><strong>Linux (x86_64).</strong> Pick the package for your distro:</p>\n<table>\n<thead>\n<tr>\n<th>Distro</th>\n<th>File</th>\n<th>Install</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Debian, Ubuntu, Mint, Pop!_OS</td>\n<td><code>droplink-0.2.0-linux-amd64.deb</code></td>\n<td><code>sudo apt install ./droplink-0.2.0-linux-amd64.deb</code></td>\n</tr>\n<tr>\n<td>Fedora, RHEL, openSUSE</td>\n<td><code>droplink-0.2.0-linux-amd64.rpm</code></td>\n<td><code>sudo dnf install ./droplink-0.2.0-linux-amd64.rpm</code></td>\n</tr>\n<tr>\n<td>Arch, Manjaro, EndeavourOS</td>\n<td><code>droplink-bin-0.2.0-1-x86_64.pkg.tar.zst</code></td>\n<td><code>sudo pacman -U ./droplink-bin-0.2.0-1-x86_64.pkg.tar.zst</code></td>\n</tr>\n<tr>\n<td>Any other distro</td>\n<td><code>droplink-0.2.0-linux-amd64.AppImage</code></td>\n<td><code>chmod +x droplink-0.2.0-linux-amd64.AppImage</code>, then run it</td>\n</tr>\n</tbody>\n</table>\n<p>To build the Arch package yourself, save <code>droplink-bin.PKGBUILD</code> as <code>PKGBUILD</code> and run <code>makepkg -si</code>.</p>\n<p><strong>macOS.</strong> No build yet.</p>\n<h2>Known limits</h2>\n<ul>\n<li>WebRTC across very strict networks (symmetric NAT on both sides) may need a TURN relay, which is not set up yet.</li>\n<li>Self-update is Windows-only.</li>\n</ul>\n<p><strong>Full changelog:</strong> <a href=\"https://github.com/vinayakkam/DropLink/compare/v0.1.0...v0.2.0\">v0.1.0...v0.2.0</a></p>\n<p>Feedback and bug reports: <a href=\"https://github.com/vinayakkam/DropLink/issues\">open an issue</a>.</p>",
+ "tag_name": "v0.3.0",
+ "name": "DropLink 0.3.0",
+ "published_at": "2026-12-20T05:44:41Z",
+ "html_url": "https://github.com/vinayakkam/DropLink/releases/tag/v0.3.0",
+ "body_html": "<h2>DropLink 0.3.0</h2>\n<h3>Fixes</h3>\n<ul>\n<li><strong>Linux finds devices again</strong>, including over Wi-Fi hotspots. Discovery now listens on every network connection and replies to each device it hears, so one working direction is enough for both sides.</li>\n<li><strong>Rooms work.</strong> Set your signaling hub in <strong>CONFIG → ROOMS → ROOMS HUB</strong>. If the hub can't be reached, the app now says so plainly. Quiet rooms no longer close after 10 minutes, a device that reconnects gets back in, and the app tells you when a room is lost.</li>\n<li><strong>Windows ↔ Linux file names.</strong> Names Windows can't store (<code>a:b.txt</code>, <code>what?.txt</code>, <code>CON.txt</code>, trailing dots) arrive with safe names instead of failing the transfer.</li>\n<li><strong>Linux app start.</strong> It starts without a tray icon, and the blank-window problem on some graphics drivers is avoided. The <code>.deb</code> and <code>.rpm</code> packages now install the tray library.</li>\n<li>LAN transfers use TCP port <strong>47475</strong> when it's free, so firewalls can allow it.</li>\n</ul>\n<h3>Firewall</h3>\n<p>Open <strong>47474/udp</strong> and <strong>47475/tcp</strong> on the local network. On Windows, allow DropLink on public networks too (hotspots count as public). See the README's <em>Firewall</em> section for firewalld and ufw commands.</p>\n<h3>Downloads</h3>\n<table>\n<thead>\n<tr>\n<th>File</th>\n<th>For</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>droplink-0.3.0-windows-x64-setup.exe</code></td>\n<td>Windows 10/11 (updates itself from 0.2.0)</td>\n</tr>\n<tr>\n<td><code>droplink-0.3.0-linux-amd64.deb</code></td>\n<td>Debian, Ubuntu, Mint, Pop!_OS</td>\n</tr>\n<tr>\n<td><code>droplink-0.3.0-linux-amd64.rpm</code></td>\n<td>Fedora, RHEL, openSUSE</td>\n</tr>\n<tr>\n<td><code>droplink-0.3.0-linux-amd64.AppImage</code></td>\n<td>any distro</td>\n</tr>\n<tr>\n<td><code>droplink-bin-0.3.0-1-x86_64.pkg.tar.zst</code></td>\n<td>Arch, Manjaro, EndeavourOS</td>\n</tr>\n</tbody>\n</table>",
  "assets": [
   {
-   "name": "droplink-0.2.0-linux-amd64.AppImage",
-   "size": 86190584,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-0.2.0-linux-amd64.AppImage"
+   "name": "droplink-0.3.0-linux-amd64.AppImage",
+   "size": 86202872,
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-0.3.0-linux-amd64.AppImage"
   },
   {
-   "name": "droplink-0.2.0-linux-amd64.deb",
-   "size": 8029436,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-0.2.0-linux-amd64.deb"
+   "name": "droplink-0.3.0-linux-amd64.deb",
+   "size": 8039212,
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-0.3.0-linux-amd64.deb"
   },
   {
-   "name": "droplink-0.2.0-linux-amd64.rpm",
-   "size": 8034656,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-0.2.0-linux-amd64.rpm"
+   "name": "droplink-0.3.0-linux-amd64.rpm",
+   "size": 8046201,
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-0.3.0-linux-amd64.rpm"
   },
   {
-   "name": "droplink-0.2.0-windows-x64-setup.exe",
-   "size": 7573981,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-0.2.0-windows-x64-setup.exe"
+   "name": "droplink-0.3.0-windows-x64-setup.exe",
+   "size": 7572819,
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-0.3.0-windows-x64-setup.exe"
   },
   {
-   "name": "droplink-bin-0.2.0-1-x86_64.pkg.tar.zst",
-   "size": 7753229,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-bin-0.2.0-1-x86_64.pkg.tar.zst"
+   "name": "droplink-bin-0.3.0-1-x86_64.pkg.tar.zst",
+   "size": 7764231,
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-bin-0.3.0-1-x86_64.pkg.tar.zst"
   },
   {
    "name": "droplink-bin.PKGBUILD",
    "size": 1410,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-bin.PKGBUILD"
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-bin.PKGBUILD"
   },
   {
    "name": "droplink-bin.SRCINFO",
    "size": 816,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/droplink-bin.SRCINFO"
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/droplink-bin.SRCINFO"
   },
   {
    "name": "latest.json",
    "size": 477,
-   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.2.0/latest.json"
+   "browser_download_url": "https://github.com/vinayakkam/DropLink/releases/download/v0.3.0/latest.json"
   }
  ]
 }
