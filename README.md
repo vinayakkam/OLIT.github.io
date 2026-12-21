@@ -1,6 +1,6 @@
 # www.olittechnologies.co.in
 
-Source for [olittechnologies.co.in](https://www.olittechnologies.co.in), the portfolio of K Vinayak Kamath and home of OLIT Technologies projects. Hosted on GitHub Pages.
+Source for [www.olittechnologies.co.in](https://www.olittechnologies.co.in), the portfolio of K Vinayak Kamath and home of OLIT Technologies projects. Hosted on GitHub Pages.
 
 | Path | What |
 | --- | --- |
